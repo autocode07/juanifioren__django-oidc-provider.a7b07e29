@@ -67,11 +67,6 @@ def protected_resource_view(scopes=None):
             access_token = extract_access_token(request)
 
             try:
-                try:
-                    kwargs['token'] = Token.objects.get(access_token=access_token)
-                except Token.DoesNotExist:
-                    logger.debug('[UserInfo] Token does not exist: %s', access_token)
-                    raise BearerTokenError('invalid_token')
 
                 if kwargs['token'].has_expired():
                     logger.debug('[UserInfo] Token has expired: %s', access_token)
