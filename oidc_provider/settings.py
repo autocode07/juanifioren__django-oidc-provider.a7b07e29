@@ -26,6 +26,7 @@ class DefaultSettings(object):
         return None
 
     @property
+    @property
     def OIDC_AFTER_USERLOGIN_HOOK(self):
         """
         OPTIONAL.  Provide a way to plug into the process after
