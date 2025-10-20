@@ -23,13 +23,6 @@ class TokenIntrospectionEndpoint(object):
         self.client = None
         self._extract_params()
 
-    def _extract_params(self):
-        # Introspection only supports POST requests
-        self.params['token'] = self.request.POST.get('token')
-        client_id, client_secret = extract_client_auth(self.request)
-        self.params['client_id'] = client_id
-        self.params['client_secret'] = client_secret
-
     def validate_params(self):
         if not (self.params['client_id'] and self.params['client_secret']):
             logger.debug('[Introspection] No client credentials provided')
